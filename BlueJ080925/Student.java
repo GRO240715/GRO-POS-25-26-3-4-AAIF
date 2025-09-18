@@ -3,16 +3,31 @@ public class Student{
     private float kg;
     private int cm;
     private char gender;
-    public void setName (String name) {
+    public void setName (String name){
+        if (name.length() < 3 || name.length() > 50){
+            throw new IllegalArgumentException("Name muss zwischen 3 und 50 charaktern sein");
+        }
         this.name = name;
     }
     public void setKg(float kg){
+        if (kg > 635 || kg < 2){
+            throw new IllegalArgumentException("Lebst du noch? 😭");
+        }
         this.kg = kg;
     }
     public void setCm(int cm){
+        if (cm < 50){
+            throw new IllegalArgumentException("Ich diskriminiere nicht, aber mir wäre das Peinlich.");
+        } else if (cm > 250){
+            throw new IllegalArgumentException("Wie ist das Wetter da oben?");
+        }
         this.cm = cm;
     }
     public void setGender(char gender){
+        gender = Character.toLowerCase(gender);
+        if (gender != 'm' && gender != 'w'){
+            throw new IllegalArgumentException("Nur 'm'/'M' oder 'w'/'W' erlaubt. Sorry Queers!");
+        }
         this.gender = gender;
     }
     public Student(String name, float kg, int cm, char gender){
@@ -28,9 +43,7 @@ public class Student{
         if (this.gender == 'm')
             return "Männlich";
         else
-            if (this.gender == 'w')
-                return "Weiblich";
-        return "Kein bekannter Gender angegeben (sorry Queers)";
+            return "Weiblich";
     }
     public String gewichtsNorm() {
         if (this.gender == 'm') {
@@ -41,8 +54,7 @@ public class Student{
             if (this.bmiRechner() >= 24.0f) return "Übergewichtig"; 
             else if (this.bmiRechner() <= 19.0f) return "Untergewichtig";
             else return "Normalgewichtig";
-        }
-        return "Kein bekannter Gender angegeben (sorry Queers)";
+        } else return "Fehler";
     }
     public String printStudent(){
         return this.name +"(Gender: " + this.mannOderFrau() + ") (" + this.gewichtsNorm() + ")";
