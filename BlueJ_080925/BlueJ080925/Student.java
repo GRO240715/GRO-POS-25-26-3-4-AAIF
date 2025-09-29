@@ -36,6 +36,15 @@ public class Student{
         this.setCm(cm);
         this.setGender(gender);
     }
+    public Student(String name, boolean isMan, int cm, float kg){
+        this.setName(name);
+        this.setKg(kg);
+        this.setCm(cm);
+        if (isMan){
+            this.setGender('m');
+        }
+        else this.setGender('w');
+    }
     public float bmiRechner(){
         return this.kg/((this.cm/100.0f)*(this.cm/100.0f));
     }
@@ -54,10 +63,15 @@ public class Student{
             if (this.bmiRechner() >= 24.0f) return "Übergewichtig"; 
             else if (this.bmiRechner() <= 19.0f) return "Untergewichtig";
             else return "Normalgewichtig";
-        } else return "Fehler";
+        } else return "Fehler; kein valides Gender angegeben.";
     }
-    public String printStudent(){
-        return this.name +"(Gender: " + this.mannOderFrau() + ") (" + this.gewichtsNorm() + ")";
+    public void printStudent(){
+        System.out.println("Name :" + this.name );
+        System.out.println("Gender: " + this.mannOderFrau() );
+        System.out.println("Gewicht: " + this.kg );
+        System.out.println("Größe: " + this.cm );
+        System.out.println("BMI: " + this.bmiRechner() );
+        System.out.println("BMI Norm: " + this.gewichtsNorm() );
     }
 /*
     m: 20-25 (incl) Norm
