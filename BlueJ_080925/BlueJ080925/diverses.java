@@ -1,5 +1,9 @@
 public class diverses{
 
+    
+    
+    
+
 }
 /* 
     Lösungen zur Aufgabe =
