@@ -10,7 +10,6 @@ public class Auto {
         setName("n/a");
         setEigengewicht(1300);
     }
-
     // Konstruktor mit Parametern
     public Auto(String name, int eigengewicht) {
         setName(name);
@@ -38,39 +37,46 @@ public class Auto {
         }
         this.eigengewicht = eigengewicht;
     }
-
     // ========== Personen einsteigen ==========
     public void einsteigen(Person person) {
+        // Erstmal alle Fehler mit Exception belohnen
+        // test ob parameter null
         if (person == null) {
             throw new IllegalArgumentException("Parameter person darf nicht null sein!");
         }
-
+        // test ob person im auto
+        if (person == fahrer || person == beifahrer || person == rueckbank) {
+            throw new IllegalStateException("person sitzt schon drin");
+        }
         if (fahrer == null) {
             fahrer = person;
-        } else if (beifahrer == null) {
+            return;
+        } 
+        if (beifahrer == null ) {
             beifahrer = person;
-        } else if (rueckbank == null) {
+            return;
+        } 
+        if (rueckbank == null ) {
             rueckbank = person;
-        } else {
-            throw new IllegalStateException("Das Auto ist voll!");
-        }
+            return;
+        } 
+        throw new IllegalStateException("Das Auto ist voll oder die Person sitzt schon im Auto!");
     }
-
     // ========== Personen aussteigen ==========
     public void aussteigen(Person person) {
         if (person == null) {
             throw new IllegalArgumentException("Parameter person darf nicht null sein!");
         }
-
         if (fahrer == person) {
             fahrer = null;
-        } else if (beifahrer == person) {
+        } 
+        if (beifahrer == person) {
             beifahrer = null;
-        } else if (rueckbank == person) {
+        } 
+        if (rueckbank == person) {
             rueckbank = null;
-        } else {
-            throw new IllegalStateException("Person ist nicht im Auto!");
         }
+        throw new IllegalStateException("Person ist nicht im Auto!");
     }
 
     public void aussteigen(String name) {
@@ -88,15 +94,12 @@ public class Auto {
             throw new IllegalStateException("Person mit Name '" + name + "' nicht im Fahrzeug!");
         }
     }
-
     // ========== Zusatzmethoden ==========
     public int gesamtGewicht() {
         int gesamt = getEigengewicht();
-
         if (fahrer != null) gesamt += fahrer.getGewicht();
         if (beifahrer != null) gesamt += beifahrer.getGewicht();
         if (rueckbank != null) gesamt += rueckbank.getGewicht();
-
         return gesamt;
     }
 
@@ -106,10 +109,8 @@ public class Auto {
 
         System.out.print("Fahrer: ");
         if (fahrer != null) fahrer.print(); else System.out.println(" --frei--");
-
         System.out.print("Beifahrer: ");
         if (beifahrer != null) beifahrer.print(); else System.out.println(" --frei--");
-
         System.out.print("Rueckbank: ");
         if (rueckbank != null) rueckbank.print(); else System.out.println(" --frei--");
     }

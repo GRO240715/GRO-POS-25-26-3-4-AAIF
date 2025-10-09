@@ -3,7 +3,7 @@ public class Person {
     private int gewicht;
 
     public Person(String name, int gewicht) {
-        if (name == null || name.isEmpty()) {
+        if (name == null || name == "") {
             throw new IllegalArgumentException("Name darf nicht leer sein!");
         }
         if (gewicht < 20 || gewicht > 300) {
