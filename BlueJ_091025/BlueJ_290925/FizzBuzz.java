@@ -1,29 +1,29 @@
 public class FizzBuzz{
-    public String outPut = "";
-    void FizzBuzz(){
+    public String fizzBuzzOutPut = "";
+    public void fizzBuzz(){
         for(int i = 1; true ; i++){
-            outPut = "";
+            fizzBuzzOutPut = "";
             if (i%3 == 0){
-                outPut = outPut + "Fizz";
+                fizzBuzzOutPut += "Fizz";
             }
             if (i%5 == 0){
-                outPut = outPut + "Buzz";
+                fizzBuzzOutPut += "Buzz";
             }
             if (i%7 == 0){
-                outPut = outPut + "Whizz";
+                fizzBuzzOutPut += "Whizz";
             }
             if (i%11 == 0){
-                outPut = outPut + "Bang";
+                fizzBuzzOutPut += "Bang";
             }
-            if (outPut.equals("FizzBuzzWhizzBang")){
-                System.out.println(outPut);
+            if (fizzBuzzOutPut.equals("FizzBuzzWhizzBang")){
+                System.out.println(fizzBuzzOutPut);
                 break;
             }
-            else if (outPut == ""){
-                System.out.println(outPut + i);
+            else if (fizzBuzzOutPut.equals("")){
+                System.out.println(fizzBuzzOutPut + i);
             }
             else {
-                System.out.println(outPut);
+                System.out.println(fizzBuzzOutPut);
             }
         }
     }

@@ -1,0 +1,7 @@
+#BlueJ class context
+comment0.target=Quadrat
+comment1.params=quadratInPut
+comment1.target=void\ quadrat(int)
+comment2.params=quadratInPut
+comment2.target=void\ quadratMitStrich(int)
+numComments=3
